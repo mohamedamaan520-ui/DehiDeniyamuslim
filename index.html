@@ -250,7 +250,7 @@ let admissionObjectUrls=[];
 function saveAdmissionCategories(){localStorage.setItem(admissionCategoryKey,JSON.stringify(admissionCategories));}
 function drawAdmissionAdmin(){
  const list=document.getElementById('adminAdmissionCategories'),sel=document.getElementById('admissionUploadCategory');if(!list||!sel)return;
- list.innerHTML=admissionCategories.map(c=>'<div class="admin-row"><strong>'+safeText(c.name)+'<br><small>'+safeText(c.description||'')+'</small></strong><button onclick="editAdmissionCategory(\''+c.id+'\')">Edit</button><button onclick="deleteAdmissionCategory(\''+c.id+'\')">Delete</button></div>').join('')||'<p class="admin-help">No admission categories created yet.</p>';
+ list.innerHTML=admissionCategories.map(c=>`<div class="admin-row"><strong>${safeText(c.name)}<br><small>${safeText(c.description||'')}</small></strong><button type="button" onclick="editAdmissionCategory('${c.id}')">Edit</button><button type="button" onclick="deleteAdmissionCategory('${c.id}')">Delete</button></div>`).join('')||'<p class="admin-help">No admission categories created yet.</p>';
  sel.innerHTML=admissionCategories.map(c=>'<option value="'+c.id+'">'+safeText(c.name)+'</option>').join('')||'<option value="">Create a category first</option>';
  drawAdmissionFilesAdmin();
 }
