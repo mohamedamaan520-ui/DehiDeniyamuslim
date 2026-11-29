@@ -367,8 +367,8 @@ const previousAdminSection=window.openAdminSection;window.openAdminSection=funct
 </script>
 <script>
 function drawPublicAnnouncementCards(){
- const el=document.getElementById('publicAnnouncementCards');if(!el||typeof announcementEntries==='undefined')return;
- el.innerHTML=announcementEntries.length?announcementEntries.map(x=>'<article class="card"><div class="ico">📢</div><h3>'+safeText(x.title)+'</h3><small>'+safeText(x.date||'')+'</small><p>'+safeText((x.description||'').slice(0,150))+(x.description&&x.description.length>150?'…':'')+'</p><p>'+((x.files||[]).length)+' attachment(s)</p><button class="btn primary" onclick="openSchoolPublicList(\'announcement\');openSchoolUpdateDetail(\'announcement\',\''+x.id+'\')">VIEW MORE ↗</button></article>').join(''):'<article class="card"><div class="ico">📢</div><h3>School Announcements</h3><p>Important notices and updates for students and parents will appear in this section.</p><button class="btn primary" onclick="openSchoolPublicList(\'announcement\')">VIEW MORE ↗</button></article>';
+ const el=document.getElementById('publicAnnouncementCards');if(!el)return;
+ el.innerHTML='<article class="card"><div class="ico">📢</div><h3>Announcement</h3><p>View all official school announcements and important updates.</p><button class="btn primary" onclick="openSchoolPublicList(\'announcement\')">VIEW MORE ↗</button></article>';
 }
 const _saveAnnouncementEntry=window.saveAnnouncementEntry;
 window.saveAnnouncementEntry=function(){_saveAnnouncementEntry();setTimeout(drawPublicAnnouncementCards,100);};
