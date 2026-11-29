@@ -338,4 +338,10 @@ renderPublicGallery();
  }else revealTargets.forEach(el=>el.classList.add('revealed'));
  document.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.links')?.classList.remove('show')));
 })();
-</script></body></html>
+</script>
+<script>
+function openAdminLogin(){document.getElementById('adminLogin').classList.add('open');}
+function closeAdmin(){document.getElementById('adminLogin').classList.remove('open');document.getElementById('adminPanel').classList.remove('open');if(typeof showAdminHome==='function')showAdminHome();}
+function submitAdminLogin(){const p=document.getElementById('adminPass'),e=document.getElementById('adminErr');if(p.value==='school2026'){e.textContent='';document.getElementById('adminLogin').classList.remove('open');document.getElementById('adminPanel').classList.add('open');if(typeof showAdminHome==='function')showAdminHome();if(typeof drawAdminList==='function')drawAdminList();if(typeof drawGalleryAdmin==='function')drawGalleryAdmin();}else{e.textContent='Incorrect password';p.focus();}}
+</script>
+</body></html>
