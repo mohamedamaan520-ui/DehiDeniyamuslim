@@ -377,4 +377,50 @@ window.saveAnnouncementEntry=function(){_saveAnnouncementEntry();setTimeout(draw
 const _deleteAnnouncementEntry=window.deleteAnnouncementEntry;
 window.deleteAnnouncementEntry=function(id){_deleteAnnouncementEntry(id);drawPublicAnnouncementCards();};
 drawPublicAnnouncementCards();
-</script></body></html>
+</script><style>
+/* Dedicated School Announcements page */
+body.school-announcements-mode #applications .applications-wrap>.applications-heading,
+body.school-announcements-mode #applications .applications-grid{display:none!important}
+body.school-announcements-mode #applications #schoolUpdatesPublicPage{display:block!important;min-height:calc(100vh - 100px);padding:24px 0 70px}
+body.school-announcements-mode #applications #schoolUpdatesPublicPage>.applications-heading{display:block!important}
+body.school-announcements-mode #applications #schoolUpdatesPublicPage>.applications-heading{margin:34px auto 38px}
+body.school-announcements-mode #applications #schoolUpdatesPublicPage .applications-back{display:inline-flex}
+body.school-announcements-mode #applications #schoolUpdatesList{max-width:980px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px}
+@media(max-width:640px){body.school-announcements-mode #applications #schoolUpdatesPublicPage{padding:18px 0 50px}}
+</style>
+<script>
+(function(){
+ let returnToApplications=false;
+ const previousOpen=window.openSchoolPublicList;
+ window.openSchoolPublicList=function(kind){
+  if(kind!=='announcement'){if(previousOpen)previousOpen(kind);return;}
+  returnToApplications=document.body.classList.contains('applications-mode');
+  document.getElementById('admissionPublicPage').style.display='none';
+  const page=document.getElementById('schoolUpdatesPublicPage');
+  page.style.display='block';
+  document.getElementById('schoolUpdatesTitle').textContent='📢 School Announcements';
+  const back=page.querySelector('.applications-back');
+  if(back){back.textContent='← BACK';back.onclick=closeSchoolAnnouncementsPage;}
+  document.body.classList.add('applications-mode','school-announcements-mode');
+  document.querySelector('.links')?.classList.remove('show');
+  document.getElementById('schoolUpdatesList').dataset.kind='announcement';
+  renderSchoolUpdatesList('announcement');
+  history.replaceState(null,'','#announcements');
+  window.scrollTo({top:0,behavior:'instant'});
+ };
+ window.closeSchoolAnnouncementsPage=function(){
+  document.body.classList.remove('school-announcements-mode');
+  document.getElementById('schoolUpdatesPublicPage').style.display='none';
+  if(returnToApplications){
+   document.body.classList.add('applications-mode');
+   history.replaceState(null,'','#applications');
+   document.getElementById('applications').scrollIntoView({behavior:'instant',block:'start'});
+  }else{
+   document.body.classList.remove('applications-mode');
+   history.replaceState(null,'',location.pathname+location.search+'#news');
+   document.getElementById('news').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+ };
+})();
+</script>
+</body></html>
