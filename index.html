@@ -290,7 +290,7 @@ async function renderPublicAdmission(){
  admissionObjectUrls.forEach(URL.revokeObjectURL);admissionObjectUrls=[];
  detail.style.display='none';detail.innerHTML='';el.style.display='grid';
  if(!admissionCategories.length){el.innerHTML='<div class="admission-empty">Admission information will be published here soon.</div>';return;}
- el.innerHTML=admissionCategories.map(c=>'<article class="admission-public-card"><h2>'+safeText(c.name)+'</h2><p>'+safeText(c.description||'View admission details and application documents.')+'</p><div class="admission-file-list"><button class="btn outline" type="button" onclick="openPublicAdmissionCategory(\\''+c.id+'\\')">VIEW DETAILS ↗</button>'+(c.formUrl&&/^https:\/\/(docs\.google\.com\/forms|forms\.gle)\//i.test(c.formUrl)?'<a class="btn primary" href="'+safeText(c.formUrl)+'" target="_blank" rel="noopener">APPLY / SUBMIT ↗</a>':'')+'</div></article>').join('');
+ el.innerHTML=admissionCategories.map(c=>'<article class="admission-public-card"><h2>'+safeText(c.name)+'</h2><p>'+safeText(c.description||'View admission details and application documents.')+'</p><div class="admission-file-list"><button class="btn outline" type="button" onclick="openPublicAdmissionCategory(\''+c.id+'\')">VIEW DETAILS ↗</button>'+(c.formUrl&&/^https:\/\/(docs\.google\.com\/forms|forms\.gle)\//i.test(c.formUrl)?'<a class="btn primary" href="'+safeText(c.formUrl)+'" target="_blank" rel="noopener">APPLY / SUBMIT ↗</a>':'')+'</div></article>').join('');
 }
 async function openPublicAdmissionCategory(id){
  const c=admissionCategories.find(x=>x.id===id);if(!c)return;
